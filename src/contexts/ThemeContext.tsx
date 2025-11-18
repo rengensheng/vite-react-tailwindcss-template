@@ -24,7 +24,14 @@ export function ThemeProvider({ children, defaultTheme = 'modern-blue' }: ThemeP
       'theme-modern-blue',
       'theme-warm-sunset',
       'theme-neo-mint',
-      'theme-slate-dark'
+      'theme-slate-dark',
+      'theme-purple-dream',
+      'theme-ocean-breeze',
+      'theme-forest-green',
+      'theme-rose-gold',
+      'theme-midnight-purple',
+      'theme-sakura-pink',
+      'theme-cyber-neon'
     );
 
     // Add current theme class

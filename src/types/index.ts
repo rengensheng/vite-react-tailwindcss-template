@@ -1,4 +1,15 @@
-export type Theme = 'modern-blue' | 'warm-sunset' | 'neo-mint' | 'slate-dark';
+export type Theme =
+  | 'modern-blue'
+  | 'warm-sunset'
+  | 'neo-mint'
+  | 'slate-dark'
+  | 'purple-dream'
+  | 'ocean-breeze'
+  | 'forest-green'
+  | 'rose-gold'
+  | 'midnight-purple'
+  | 'sakura-pink'
+  | 'cyber-neon';
 
 export interface ThemeContextValue {
   theme: Theme;

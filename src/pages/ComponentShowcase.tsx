@@ -27,11 +27,18 @@ import {
 } from 'lucide-react';
 import '../styles/globals.css';
 
-const themes: { value: Theme; label: string }[] = [
-  { value: 'modern-blue', label: 'Modern Blue' },
-  { value: 'warm-sunset', label: 'Warm Sunset' },
-  { value: 'neo-mint', label: 'Neo Mint' },
-  { value: 'slate-dark', label: 'Slate Dark' }
+const themes: { value: Theme; label: string; description: string }[] = [
+  { value: 'modern-blue', label: 'Modern Blue', description: '专业蓝' },
+  { value: 'warm-sunset', label: 'Warm Sunset', description: '温暖橙' },
+  { value: 'neo-mint', label: 'Neo Mint', description: '清新薄荷' },
+  { value: 'slate-dark', label: 'Slate Dark', description: '深色模式' },
+  { value: 'purple-dream', label: 'Purple Dream', description: '梦幻紫' },
+  { value: 'ocean-breeze', label: 'Ocean Breeze', description: '海洋蓝' },
+  { value: 'forest-green', label: 'Forest Green', description: '森林绿' },
+  { value: 'rose-gold', label: 'Rose Gold', description: '玫瑰金' },
+  { value: 'midnight-purple', label: 'Midnight Purple', description: '午夜紫' },
+  { value: 'sakura-pink', label: 'Sakura Pink', description: '樱花粉' },
+  { value: 'cyber-neon', label: 'Cyber Neon', description: '赛博霓虹' }
 ];
 
 const radioOptions = [
@@ -72,23 +79,30 @@ export default function ComponentShowcase() {
 
         {/* Theme Switcher */}
         <Card padding="medium" shadow="medium" style={{ marginBottom: '3rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-            <Palette style={{ color: 'var(--color-primary)' }} />
-            <h3 className="text-h3" style={{ margin: 0, flex: 1 }}>
-              Theme Switcher
-            </h3>
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-              {themes.map((t) => (
-                <Button
-                  key={t.value}
-                  variant={theme === t.value ? 'primary' : 'secondary'}
-                  size="small"
-                  onClick={() => setTheme(t.value)}
-                >
-                  {t.label}
-                </Button>
-              ))}
+          <div style={{ marginBottom: '1rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
+              <Palette style={{ color: 'var(--color-primary)' }} />
+              <h3 className="text-h3" style={{ margin: 0 }}>
+                主题切换器 ({themes.length} 个主题)
+              </h3>
             </div>
+            <p className="text-body-s" style={{ color: 'var(--color-text-muted)', marginBottom: 0 }}>
+              点击下方按钮切换不同主题，体验多样化的视觉风格
+            </p>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '0.75rem' }}>
+            {themes.map((t) => (
+              <Button
+                key={t.value}
+                variant={theme === t.value ? 'primary' : 'secondary'}
+                size="small"
+                onClick={() => setTheme(t.value)}
+                style={{ flexDirection: 'column', height: 'auto', padding: '0.5rem' }}
+              >
+                <span style={{ fontWeight: 600, fontSize: '13px' }}>{t.label}</span>
+                <span style={{ fontSize: '11px', opacity: 0.8 }}>{t.description}</span>
+              </Button>
+            ))}
           </div>
         </Card>
 
