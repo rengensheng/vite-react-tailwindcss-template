@@ -1,4 +1,4 @@
-import { forwardRef, MouseEvent } from 'react';
+import { forwardRef, type MouseEvent } from 'react';
 import type { ButtonHTMLAttributes } from 'react';
 import type { ButtonVariant, ButtonSize } from '../../types';
 import './Button.css';

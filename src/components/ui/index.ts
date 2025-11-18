@@ -35,6 +35,12 @@ export type { DialogProps } from './Dialog';
 export { Dropdown } from './Dropdown';
 export type { DropdownProps, DropdownItemProps } from './Dropdown';
 
+export { Menu } from './Menu';
+export type { MenuProps, MenuItemData } from './Menu';
+
+export { MenuBar } from './MenuBar';
+export type { MenuBarProps, MenuBarMenu, MenuBarItemData } from './MenuBar';
+
 export { Tabs } from './Tabs';
 export type { TabsProps, TabItem } from './Tabs';
 
