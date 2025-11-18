@@ -317,8 +317,8 @@ export function Table<TData>({
           <table className="min-w-full border-collapse" style={{ tableLayout: 'auto' }}>
             <thead
               className={`
-                bg-gray-50 dark:bg-gray-900/50
-                ${stickyHeader ? 'sticky top-0 z-10' : ''}
+                bg-gray-50 dark:bg-gray-900/50  z-50
+                ${stickyHeader ? 'sticky top-0' : ''}
               `}
             >
               {table.getHeaderGroups().map((headerGroup) => (
