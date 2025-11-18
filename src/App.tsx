@@ -1,42 +1,25 @@
-import { BrowserRouter } from 'react-router-dom';
-import { Router } from './router';
+import { useState } from 'react';
+import { ThemeProvider } from './contexts';
+import ComponentShowcase from './pages/ComponentShowcase';
+import TableDemo from './pages/TableDemo';
+import { Button } from './components/ui';
 
 function App() {
+  const [showTableDemo, setShowTableDemo] = useState(false);
+
   return (
-    <BrowserRouter>
-      <div className="min-h-screen bg-white">
-        <header className="bg-white shadow">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between h-16">
-              <div className="flex">
-                <div className="flex-shrink-0 flex items-center">
-                  <span className="text-xl font-bold">My App</span>
-                </div>
-                <nav className="ml-6 flex space-x-8">
-                  <a 
-                    href="/" 
-                    className="border-indigo-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
-                  >
-                    Home
-                  </a>
-                  <a 
-                    href="/about" 
-                    className="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
-                  >
-                    About
-                  </a>
-                </nav>
-              </div>
-            </div>
-          </div>
-        </header>
-        <main>
-          <div className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
-            <Router />
-          </div>
-        </main>
+    <ThemeProvider defaultTheme="modern-blue">
+      <div style={{ position: 'fixed', top: '1rem', right: '1rem', zIndex: 1000 }}>
+        <Button
+          variant="secondary"
+          size="small"
+          onClick={() => setShowTableDemo(!showTableDemo)}
+        >
+          {showTableDemo ? '返回组件展示' : '查看表格演示'}
+        </Button>
       </div>
-    </BrowserRouter>
+      {showTableDemo ? <TableDemo /> : <ComponentShowcase />}
+    </ThemeProvider>
   );
 }
 
