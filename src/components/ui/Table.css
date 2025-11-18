@@ -150,6 +150,60 @@
   font-size: 16px;
 }
 
+/* ========== Sticky Actions Column (Right) ========== */
+.ui-table__th--sticky-right,
+.ui-table__td--sticky-right {
+  position: sticky;
+  right: 0;
+  background-color: var(--color-surface);
+  box-shadow: -2px 0 4px rgba(0, 0, 0, 0.05);
+  z-index: 1;
+}
+
+.ui-table__thead .ui-table__th--sticky-right {
+  background-color: var(--color-surface-hover);
+  z-index: 11;
+}
+
+.ui-table--striped .ui-table__tbody .ui-table__tr:nth-child(even) .ui-table__td--sticky-right {
+  background-color: var(--color-surface-hover);
+}
+
+.ui-table--hoverable .ui-table__tbody .ui-table__tr:hover .ui-table__td--sticky-right {
+  background-color: var(--color-primary-light);
+}
+
+.ui-table__tr--selected .ui-table__td--sticky-right {
+  background-color: var(--color-primary-light) !important;
+}
+
+/* ========== Sticky Selection Column (Left) ========== */
+.ui-table__th--sticky-left,
+.ui-table__td--sticky-left {
+  position: sticky;
+  left: 0;
+  background-color: var(--color-surface);
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+  z-index: 1;
+}
+
+.ui-table__thead .ui-table__th--sticky-left {
+  background-color: var(--color-surface-hover);
+  z-index: 11;
+}
+
+.ui-table--striped .ui-table__tbody .ui-table__tr:nth-child(even) .ui-table__td--sticky-left {
+  background-color: var(--color-surface-hover);
+}
+
+.ui-table--hoverable .ui-table__tbody .ui-table__tr:hover .ui-table__td--sticky-left {
+  background-color: var(--color-primary-light);
+}
+
+.ui-table__tr--selected .ui-table__td--sticky-left {
+  background-color: var(--color-primary-light) !important;
+}
+
 /* ========== Table Actions Column ========== */
 .ui-table__actions {
   display: flex;

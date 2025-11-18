@@ -241,6 +241,8 @@ export default function TableDemo() {
             loading={loading}
             striped={true}
             hoverable={true}
+            stickyActions={true}
+            stickySelection={true}
             enableSorting={true}
             enablePagination={true}
             enableRowSelection={true}

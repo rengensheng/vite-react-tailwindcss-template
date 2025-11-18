@@ -21,6 +21,8 @@ export interface TableProps<TData> {
   hoverable?: boolean;
   bordered?: boolean;
   stickyHeader?: boolean;
+  stickyActions?: boolean;
+  stickySelection?: boolean;
   enableSorting?: boolean;
   enablePagination?: boolean;
   enableRowSelection?: boolean;
@@ -41,6 +43,8 @@ export function Table<TData>({
   hoverable = true,
   bordered = false,
   stickyHeader = false,
+  stickyActions = false,
+  stickySelection = false,
   enableSorting = true,
   enablePagination = true,
   enableRowSelection = false,
@@ -142,14 +146,18 @@ export function Table<TData>({
           <thead className="ui-table__thead">
             {table.getHeaderGroups().map(headerGroup => (
               <tr key={headerGroup.id} className="ui-table__tr">
-                {headerGroup.headers.map(header => {
+                {headerGroup.headers.map((header, index) => {
                   const canSort = header.column.getCanSort();
                   const isSorted = header.column.getIsSorted();
+                  const isLastColumn = index === headerGroup.headers.length - 1;
+                  const isFirstColumn = index === 0;
+                  const shouldStickRight = stickyActions && isLastColumn;
+                  const shouldStickLeft = stickySelection && isFirstColumn && enableRowSelection;
 
                   return (
                     <th
                       key={header.id}
-                      className="ui-table__th"
+                      className={`ui-table__th ${shouldStickRight ? 'ui-table__th--sticky-right' : ''} ${shouldStickLeft ? 'ui-table__th--sticky-left' : ''}`}
                       style={{ width: header.getSize() !== 150 ? header.getSize() : undefined }}
                     >
                       {header.isPlaceholder ? null : (
@@ -206,11 +214,18 @@ export function Table<TData>({
                   } ${row.getIsSelected() ? 'ui-table__tr--selected' : ''}`}
                   onClick={() => onRowClick?.(row)}
                 >
-                  {row.getVisibleCells().map(cell => (
-                    <td key={cell.id} className="ui-table__td">
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </td>
-                  ))}
+                  {row.getVisibleCells().map((cell, index) => {
+                    const isLastColumn = index === row.getVisibleCells().length - 1;
+                    const isFirstColumn = index === 0;
+                    const shouldStickRight = stickyActions && isLastColumn;
+                    const shouldStickLeft = stickySelection && isFirstColumn && enableRowSelection;
+
+                    return (
+                      <td key={cell.id} className={`ui-table__td ${shouldStickRight ? 'ui-table__td--sticky-right' : ''} ${shouldStickLeft ? 'ui-table__td--sticky-left' : ''}`}>
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </td>
+                    );
+                  })}
                 </tr>
               ))
             )}
